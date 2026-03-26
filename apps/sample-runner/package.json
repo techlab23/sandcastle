@@ -1,0 +1,22 @@
+{
+  "name": "@sandcastle/sample-runner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "node --loader ts-node/esm src/main.ts",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.1.0",
+    "@nigams/sandcastle": "workspace:*",
+    "dotenv": "^17.3.1",
+    "openai": "^6.32.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sandcastle Data Explorer</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Sandcastle Data Explorer</h1>
+        <p class="subtitle">Upload data, ask questions, get answers — powered by QuickJS sandbox</p>
+      </header>
+
+      <main>
+        <!-- Step 1: Data -->
+        <section class="card" id="data-section">
+          <h2>1. Load Data</h2>
+          <div class="data-controls">
+            <div class="drop-zone" id="drop-zone">
+              <p>Drag & drop a JSON or CSV file here</p>
+              <p class="hint">or click to browse</p>
+              <input type="file" id="file-input" accept=".json,.csv" hidden />
+            </div>
+            <button id="sample-data-btn" class="btn btn-secondary">Use sample dataset (1000 orders)</button>
+          </div>
+          <div id="data-info" class="data-info hidden">
+            <span id="data-stats"></span>
+            <button id="clear-data-btn" class="btn btn-small">Clear</button>
+          </div>
+          <details id="data-preview-details" class="hidden">
+            <summary>Preview data</summary>
+            <pre id="data-preview"></pre>
+          </details>
+        </section>
+
+        <!-- Step 2: Ask -->
+        <section class="card" id="ask-section">
+          <h2>2. Ask a Question</h2>
+          <div class="suggestions" id="suggestions"></div>
+          <div class="ask-row">
+            <input type="text" id="question-input" placeholder="e.g. What is the total revenue per region?" disabled />
+            <button id="ask-btn" class="btn btn-primary" disabled>Ask</button>
+          </div>
+        </section>
+
+        <!-- Step 3: Results -->
+        <section class="card hidden" id="results-section">
+          <h2>3. Results</h2>
+
+          <div id="status" class="status"></div>
+
+          <details id="code-details" open>
+            <summary>Generated code</summary>
+            <pre id="generated-code"></pre>
+          </details>
+
+          <div id="result-output" class="hidden">
+            <h3>Answer</h3>
+            <pre id="result-data"></pre>
+            <div id="result-stats" class="result-stats"></div>
+          </div>
+
+          <div id="result-error" class="hidden error-box">
+            <h3>Error</h3>
+            <pre id="error-message"></pre>
+          </div>
+        </section>
+
+        <!-- History -->
+        <section class="card hidden" id="history-section">
+          <h2>History</h2>
+          <div id="history-list"></div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

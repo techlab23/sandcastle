@@ -1,0 +1,40 @@
+{
+  "name": "@nigams/sandcastle",
+  "version": "0.0.1",
+  "description": "Lightweight sandboxes for executing LLM-generated code using QuickJS WebAssembly",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "quickjs",
+    "sandbox",
+    "wasm",
+    "webassembly",
+    "llm",
+    "code-execution",
+    "isolated",
+    "secure"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "tsc"
+  },
+  "dependencies": {
+    "@sebastianwessel/quickjs": "^1.0.0",
+    "@jitl/quickjs-ng-wasmfile-release-sync": "^0.31.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

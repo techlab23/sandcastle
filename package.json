@@ -1,0 +1,15 @@
+{
+  "name": "sandcastle",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r run build",
+    "dev": "pnpm run build && node apps/sample-runner/dist/main.js",
+    "explorer": "pnpm run build && pnpm --filter @sandcastle/data-explorer dev"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
